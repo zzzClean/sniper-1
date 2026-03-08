@@ -107,7 +107,13 @@ async def watchlist(interaction: discord.Interaction):
         await interaction.response.send_message("Watchlist empty.", ephemeral=True)
         return
 
-    msg = "\n".join([p["username"] for p in players.values()])
+    lines = []
+    for p in players.values():
+        status = "🟢 Online" if p["online"] else "🔴 Offline"
+        lines.append(f"{p['username']} — {status}")
+
+    msg = "\n".join(lines)
+
     await interaction.response.send_message(msg, ephemeral=True)
 
 @tasks.loop(seconds=CHECK_INTERVAL_SECONDS)
